@@ -1,0 +1,22 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "\n---\n🤖 Assisted by [Claude Code](https://claude.ai/claude-code)"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(npx *)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(npm ci)",
+      "Bash(npm --version)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(node *)",
+      "Bash(wrangler *)",
+      "Bash(chmod *)"
+    ]
+  }
+}

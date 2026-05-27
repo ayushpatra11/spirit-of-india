@@ -1,0 +1,49 @@
+name = "spirit-of-india"
+main = ".open-next/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── Assets (static files) ───────────────────────────────────────────────────
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# ─── D1 Database ─────────────────────────────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "spirit-of-india-db"
+database_id = "REPLACE_WITH_YOUR_D1_ID"       # run: wrangler d1 create spirit-of-india-db
+
+# ─── R2 Buckets ──────────────────────────────────────────────────────────────
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "spirit-of-india-media"         # run: wrangler r2 bucket create spirit-of-india-media
+
+[[r2_buckets]]
+binding = "UPLOADS_BUCKET"
+bucket_name = "spirit-of-india-uploads"       # run: wrangler r2 bucket create spirit-of-india-uploads
+
+# ─── KV Namespaces (sessions / cache) ─────────────────────────────────────────
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"               # run: wrangler kv namespace create CACHE_KV
+
+# ─── Environment Variables ────────────────────────────────────────────────────
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://spiritofindia.co.in"
+NEXT_PUBLIC_SITE_NAME = "Spirit of India"
+ENVIRONMENT = "production"
+
+# ─── Local dev overrides ──────────────────────────────────────────────────────
+[env.preview]
+name = "spirit-of-india-preview"
+vars = { ENVIRONMENT = "preview" }
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://preview.spiritofindia.co.in"
+
+# ─── Secrets (set via: wrangler secret put SECRET_NAME) ──────────────────────
+# STRIPE_SECRET_KEY
+# STRIPE_WEBHOOK_SECRET
+# NEXTAUTH_SECRET
+# NEXTAUTH_URL

@@ -1,0 +1,9 @@
+.next/
+.open-next/
+.wrangler/
+out/
+dist/
+node_modules/
+drizzle/migrations/
+*.lock
+public/
