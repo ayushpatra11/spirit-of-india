@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Automatically append Signed-off-by trailer (-s equivalent) to every commit.
+# Skips merge commits and amends that already have the trailer.
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="$2"   # "message", "commit" (amend), "merge", "squash", or ""
+
+# Don't add to merge commits (git adds its own message)
+[ "$COMMIT_SOURCE" = "merge" ] && exit 0
+
+SOB="Signed-off-by: $(git config user.name) <$(git config user.email)>"
+
+# Skip if the trailer is already present (idempotent on --amend)
+grep -qF "$SOB" "$COMMIT_MSG_FILE" && exit 0
+
+printf "\n%s\n" "$SOB" >> "$COMMIT_MSG_FILE"
